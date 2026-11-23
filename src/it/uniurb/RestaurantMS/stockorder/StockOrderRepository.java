@@ -4,9 +4,12 @@
  */
 package it.uniurb.RestaurantMS.stockorder;
 import it.uniurb.RestaurantMS.core.RepoInterface;
+import it.uniurb.RestaurantMS.ingredient.Ingredient;
 import it.uniurb.RestaurantMS.stock.StockEntry;
 
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.LinkedHashSet;
 import java.util.List;
 
@@ -62,7 +65,7 @@ public class StockOrderRepository implements RepoInterface<StockOrder>{
      * @return Return true if it has been correctly removed.
      */
     @Override
-    public boolean removeItem(StockOrder itemToRemove){
+    public boolean removeItem(String itemToRemove){
         boolean removed = false;
         if(orderList.contains(itemToRemove)) {
             orderList.remove(itemToRemove);
@@ -106,9 +109,12 @@ public class StockOrderRepository implements RepoInterface<StockOrder>{
      * Method to get stock order list.
      * @return Return stock order list.
      */
-    @Override
-    public LinkedHashSet<StockOrder> getContents(){
-        return this.orderList;
+    @Override 
+    
+    public List<StockOrder> getContents(){
+        List<StockOrder> orderIngredients = new ArrayList<>(orderList.keySet());
+        Collections.sort(orderIngredients, Comparator.comparing(StockOrder :: getOrderName));
+        return orderIngredients;
     }
 
     @Override

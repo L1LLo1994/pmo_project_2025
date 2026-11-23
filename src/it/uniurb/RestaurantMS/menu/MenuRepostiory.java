@@ -62,7 +62,7 @@ public class MenuRepostiory implements RepoInterface<Menu>{
      * @return Return true if it has been correctly removed.
      */
     @Override
-    public boolean removeItem(Menu menuToRemove) {
+    public boolean removeItem(String menuToRemove) {
         boolean removed = false;
         if(menuList.contains(menuToRemove)) {
             menuList.remove(menuToRemove);

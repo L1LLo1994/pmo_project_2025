@@ -27,12 +27,13 @@ public class RestaurantMS {
         iR.addItem("Luca Paolillo", IngredientUnit.KG, 80);
         iR.addItem("Cipolla", IngredientUnit.PCS, 10);
         iR.addItem("Pomodoro rosso", IngredientUnit.KG, 1);
-
+        
         System.out.println(iR.getContents());
         System.out.println("");
 
+        
         System.out.println(iR.searchItemByName("pomodoro"));
-
+        
         iR.removeItem("Pomodoro");
         System.out.println("");
         System.out.println(iR.getContents());

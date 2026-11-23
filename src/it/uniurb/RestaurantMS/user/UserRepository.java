@@ -75,7 +75,7 @@ public class UserRepository implements RepoInterface<User> {
      * @return Return true if it has been correctly removed.
      */
     @Override
-    public boolean removeItem(User userToRemove) {
+    public boolean removeItem(String userToRemove) {
         boolean removed = false;
         if(this.userList.contains(userToRemove)) {
             this.userList.remove(userToRemove);

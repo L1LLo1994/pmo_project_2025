@@ -63,7 +63,7 @@ public class RecipeRepository implements RepoInterface<Recipe>{
      * @return Return true if the recipe has ben removed successfully.
      */
     @Override
-    public boolean removeItem(Recipe recipeToRemove) {
+    public boolean removeItem(String recipeToRemove) {
         boolean removed = false;
         
         if(recipeList.contains(recipeToRemove)) {

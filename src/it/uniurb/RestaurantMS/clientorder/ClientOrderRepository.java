@@ -64,7 +64,7 @@ public class ClientOrderRepository implements RepoInterface<ClientOrder>{
      * @return Return true if it has been correctly removed.
      */
     @Override
-    public boolean removeItem(ClientOrder orderToRemove) {
+    public boolean removeItem(String orderToRemove) {
         boolean removed = false;
         
         if(orderList.contains(orderToRemove)) {

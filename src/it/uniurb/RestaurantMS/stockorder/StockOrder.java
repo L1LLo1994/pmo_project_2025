@@ -6,6 +6,7 @@ package it.uniurb.RestaurantMS.stockorder;
 
 import it.uniurb.RestaurantMS.ingredient.Ingredient;
 import java.util.HashMap;
+import java.util.List;
 
 /**
  *
@@ -22,9 +23,9 @@ public class StockOrder {
      * @param name Stock order name.
      */
     StockOrder(int id, String name){
-        this.orderList = new HashMap<>();
         this.stockOrderID = id;
         this.stockOrderName = name;
+        this.orderList = new HashMap<>();
     }
     
     /**
@@ -32,23 +33,12 @@ public class StockOrder {
      * @param ingr Ingredient to add.
      * @param quantity Quantity to add.
      */
-    public void addIngredientToOrder(Ingredient ingr, int quantity){
-        this.orderList.putIfAbsent(ingr, quantity);
-    }
-    
-    /**
-     * Method to remove ingredient from the stock order.
-     * @param ingr Ingredient to remove.
-     */
-    public void removeIngredientFromOrder(Ingredient ingr){
-        this.orderList.remove(ingr);
-    }
     
     /**
      * Method to get the stock order ID.
      * @return Return stock order ID.
      */
-    public int getOrderID(){
+    public int getStockOrderID(){
         return this.stockOrderID;
     }
     
@@ -56,7 +46,7 @@ public class StockOrder {
      * Method to get stock order name.
      * @return Return stock order name.
      */
-    public String getOrderName(){
+    public String getStockOrderName(){
         return this.stockOrderName;
     }
     
@@ -64,23 +54,33 @@ public class StockOrder {
      * Method used to set stock order name.
      * @param name Name of stock order to set.
      */
-    public void setOrderName(String name){
+    public void setStockOrderName(String name){
         this.stockOrderName = name;
     }
     
-    /**
-     * Method used to print stock order list contents.
-     */
-    public void printContents(){
-        System.out.println(this.orderList);
+    /* newItem deve essere String?? */
+    public boolean addStockOrderEntry(Ingredient newItem, Integer itemQuantity){
+        boolean itemAdded = false;
+        if(this.orderList.putIfAbsent(newItem, itemQuantity) != null){
+            itemAdded = true;
+        };
+        return itemAdded; 
+    }
+
+
+    public boolean removeStockOrderEntry(String entryToRemove) {
+        return  this.orderList.keySet().removeIf(ingr -> ingr.getIngredientName()
+                            .toLowerCase().equalsIgnoreCase(entryToRemove));
+        
     }
     
-    /**
-     * Method to get stock order informations.
-     * @return Return stock order informations.
-     */
-    @Override
-    public String toString() {
-        return "StockOrder{name='" + this.stockOrderName + "', ID='" + this.stockOrderID + "'}"; 
-    } 
+    public boolean updateStockOrderEntry(Ingredient entryToUpdate, Integer newQuantity) {
+        boolean itemUpdated = false;
+        if (this.orderList.replace(entryToUpdate, newQuantity) != null){
+            itemUpdated = true;
+        }
+        
+        return itemUpdated;
+    }
+
 }

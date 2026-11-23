@@ -70,15 +70,10 @@ public class IngredientRepository implements RepoInterface<Ingredient> {
      */
     @Override
     public boolean removeItem(String ingredientToRemove) {
-        boolean removed = false;
         
-        for(Ingredient ing : this.ingredientList.keySet()){
-            if(ing.getIngredientName() == ingredientToRemove) {
-                System.out.println("Item to remove: " + ingredientToRemove);
-                removed = true;
-            }
-        }
-        return removed;
+        return this.ingredientList.keySet().removeIf(ingr -> ingr.getIngredientName()
+                                    .toLowerCase().equalsIgnoreCase(ingredientToRemove));
+        
     }
 
     /**
@@ -87,9 +82,9 @@ public class IngredientRepository implements RepoInterface<Ingredient> {
      */
     @Override
     public List<Ingredient> getContents(){
-        List<Ingredient> orderedIngredients = new ArrayList<>(ingredientList.keySet());
-        Collections.sort(orderedIngredients, Comparator.comparing(Ingredient :: getIngredientName));
-        return orderedIngredients;
+        List<Ingredient> allIngredients = new ArrayList<>(ingredientList.keySet());
+        Collections.sort(allIngredients, Comparator.comparing(Ingredient :: getIngredientName));
+        return allIngredients;
     }
     
     

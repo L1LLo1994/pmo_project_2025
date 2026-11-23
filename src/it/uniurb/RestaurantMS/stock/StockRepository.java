@@ -69,7 +69,7 @@ public class StockRepository implements RepoInterface<StockEntry> {
      * @return Return true if the stock entry has ben removed successfully.
      */
     @Override
-    public boolean removeItem(StockEntry stockEntryToRemove) {
+    public boolean removeItem(String stockEntryToRemove) {
         boolean removed = false;
         
         if(stockEntryList.contains(stockEntryToRemove)) {
